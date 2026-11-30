@@ -49,10 +49,8 @@ import java.util.List;
 
         //اضافة مستعمل واحد
         @Insert
-        default//اضافة مستعمل واحد
-        void insert(MyUser myUser) {
-
-        }
+        //اضافة مستعمل واحد
+        public void insert(MyUser myUser);
 
         //تعديل مستعمل او قائمة مستعملين
         @Update
