@@ -1,30 +1,143 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_gravity="center"
-    android:orientation="vertical"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true"
     tools:context=".viewPKG.MainActivity">
 
-    <Spinner
-        android:id="@+id/spnrOpreations"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_weight="0" />
-
-    <Button
-        android:id="@+id/btnAddNewTask"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="AddNewText" />
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <Button
-        android:id="@+id/btnRegisterScreen"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="RegasterUser" />
+        <!-- Polished Rectangular Card Container -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="160dp"
+            android:layout_height="100dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="12dp"
+            app:cardBackgroundColor="#FFF8F8"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp"
+            app:strokeColor="#4A1215"
+            app:strokeWidth="1.5dp">
 
-</LinearLayout>
+            <ImageView
+                android:id="@+id/imageViewLogo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Gift Box Illustration"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_gift_box_vector" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/Givora"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginBottom="24dp"
+            android:letterSpacing="0.2"
+            android:text="GIVORA"
+            android:textColor="#4A1215"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <!-- Card Container for Main Screen Operations -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="#FFF8F8"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="8dp"
+            app:strokeColor="#4A1215"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <TextView
+                    android:id="@+id/tvMainTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp"
+                    android:gravity="center"
+                    android:text="Main Dashboard"
+                    android:textColor="#4A1215"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <!-- Select Operation Header -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="Select Operation"
+                    android:textColor="#965257"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <!-- Styled Container for Spinner -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="#4A1215"
+                    app:strokeWidth="1dp">
+
+                    <Spinner
+                        android:id="@+id/spnrOpreations"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:padding="8dp" />
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Add New Task Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAddNewTask"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginBottom="16dp"
+                    android:backgroundTint="#4A1215"
+                    android:text="Add New Task"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="28dp"
+                    app:elevation="4dp" />
+
+                <!-- Register User Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRegisterScreen"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="Register User"
+                    android:textColor="#4A1215"
+                    android:textSize="14sp"
+                    app:cornerRadius="26dp"
+                    app:strokeColor="#4A1215"
+                    app:strokeWidth="1.5dp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</ScrollView>
