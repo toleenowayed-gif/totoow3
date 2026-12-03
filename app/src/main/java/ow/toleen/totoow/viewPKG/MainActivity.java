@@ -17,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -31,6 +32,7 @@ import android.widget.Button;
 import android.widget.Spinner;
 
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import ow.toleen.totoow.Model.AppDataBase;
 import ow.toleen.totoow.Model.MySubjectTable.MySubject;
@@ -39,16 +41,19 @@ import ow.toleen.totoow.Model.MySubjectTable.MySubjectQuery;
 public class MainActivity extends AppCompatActivity {
     private Button btnAddNewTask;
     private Button btnRegisterScreen;
+    private Button bottomNav;
     private Spinner spnrSubject;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-        spnrSubject=findViewById(R.id.spnrOpreations);
-        ArrayAdapter<String>adapter=new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_spinner_item);
+        bottomNav = findViewById(R.id.bottom_navigation);
+
+
+        spnrSubject = findViewById(R.id.spnrOpreations);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
-        String[]ar={"ضرب","طرح","جمع","قسمة"};
+        String[] ar = {"ضرب", "طرح", "جمع", "قسمة"};
         AppDataBase db = AppDataBase.getDB(getApplicationContext());
 //2 مؤشر لكائن عمليات  لجدول
         MySubjectQuery subjectQuery = db.getMySubjectQuery();
@@ -58,7 +63,10 @@ public class MainActivity extends AppCompatActivity {
         MySubject s2 = new MySubject();
         s2.title = "Computers";
 //4 اضافة كائن للجدول
+// عرض الصفحة الرئيسية كصفحة افتراضية عند بدء التطبيق لأول مرة
 
+
+        // الدالة المساعدة لتبديل محتوى FrameLayout
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -101,24 +109,26 @@ public class MainActivity extends AppCompatActivity {
         }
         return super.onOptionsItemSelected(item);
     }
-public void ShowYesNoDialog(){
-    AlertDialog.Builder builder=new AlertDialog.Builder(this);
-    builder.setTitle("log out");
-    builder.setMessage("Are you Sure");
-    builder.setPositiveButton("yes", new DialogInterface.OnClickListener() {
-        @Override
-        public void onClick(DialogInterface dialog, int i) {
-            Toast.makeText(MainActivity.this, "Sining Out", Toast.LENGTH_SHORT).show();
-finish();
-        }
-    });
-    builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
-        @Override
-        public void onClick(DialogInterface dialog, int i) {
-            Toast.makeText(MainActivity.this, "Sining Out", Toast.LENGTH_SHORT).show();
-        }
-            });
-        AlertDialog dialog=builder.create();
-    dialog.show();
-}
+
+    public void ShowYesNoDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("log out");
+        builder.setMessage("Are you Sure");
+        builder.setPositiveButton("yes", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int i) {
+                Toast.makeText(MainActivity.this, "Sining Out", Toast.LENGTH_SHORT).show();
+                finish();
+            }
+        });
+        builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int i) {
+                Toast.makeText(MainActivity.this, "Sining Out", Toast.LENGTH_SHORT).show();
+            }
+        });
+        AlertDialog dialog = builder.create();
+        dialog.show();
+
+    }
 }
