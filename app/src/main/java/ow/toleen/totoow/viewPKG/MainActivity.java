@@ -3,6 +3,7 @@ package ow.toleen.totoow.viewPKG;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -39,59 +40,35 @@ import ow.toleen.totoow.Model.MySubjectTable.MySubject;
 import ow.toleen.totoow.Model.MySubjectTable.MySubjectQuery;
 
 public class MainActivity extends AppCompatActivity {
-    private Button btnAddNewTask;
-    private Button btnRegisterScreen;
-    private Button bottomNav;
-    private Spinner spnrSubject;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        bottomNav = findViewById(R.id.bottom_navigation);
-
-
-        spnrSubject = findViewById(R.id.spnrOpreations);
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_spinner_item);
-        adapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
-        String[] ar = {"ضرب", "طرح", "جمع", "قسمة"};
-        AppDataBase db = AppDataBase.getDB(getApplicationContext());
-//2 مؤشر لكائن عمليات  لجدول
-        MySubjectQuery subjectQuery = db.getMySubjectQuery();
-//3  بناء كائن من نوع الجدول وتحديد قيم الصفات
-        MySubject s1 = new MySubject();
-        s1.setTitle("Math");
-        MySubject s2 = new MySubject();
-        s2.title = "Computers";
-//4 اضافة كائن للجدول
-// عرض الصفحة الرئيسية كصفحة افتراضية عند بدء التطبيق لأول مرة
-
-
-        // الدالة المساعدة لتبديل محتوى FrameLayout
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-
-        });
-        btnAddNewTask = findViewById(R.id.btnAddNewTask);
-        btnRegisterScreen = findViewById(R.id.btnRegisterScreen);
-
-        btnAddNewTask.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent i = new Intent(MainActivity.this, AddTaskActivity.class);
-                startActivity(i);
+        setContentView(R.layout.activity_main);
+        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        if (savedInstanceState == null) {
+            replaceFragment(new HomeFragment());
+        }
+        bottomNav.setOnItemSelectedListener(item -> {
+            int itemId = item.getitemId();
+            if (itemId == R.id.nav_home) {
+                replaceFragment(new HomeFragment());
+                return true;
+            } else if (itemId == R.id.nav_dashboard) {
+                replaceFragment(new DashbordFragmnt());
+                return true;
+            } else if (itemId == R.id.nav_settings) {
+                replaceFragment(new SettingsFragment());
+                return true;
             }
+            return false;
         });
 
-        btnRegisterScreen.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent i = new Intent(MainActivity.this, SignUp.class);
-                startActivity(i);
-            }
-        });
+    }
+
+    private void replaceFragment(Fragment fragment) {
+        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, fragment).commit();
     }
 
     @Override
@@ -132,3 +109,4 @@ public class MainActivity extends AppCompatActivity {
 
     }
 }
+
