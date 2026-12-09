@@ -51,15 +51,23 @@ public class MainActivity extends AppCompatActivity {
             replaceFragment(new HomeFragment());
         }
         bottomNav.setOnItemSelectedListener(item -> {
-            int itemId = item.getitemId();
+            int itemId = item.getItemId();
             if (itemId == R.id.nav_home) {
                 replaceFragment(new HomeFragment());
                 return true;
             } else if (itemId == R.id.nav_dashboard) {
-                replaceFragment(new DashbordFragmnt());
+                replaceFragment(new DashboardFragment());
                 return true;
             } else if (itemId == R.id.nav_settings) {
                 replaceFragment(new SettingsFragment());
+                return true;
+            }
+            else if (itemId == R.id.nav_search) {
+                replaceFragment(new SearchFragment());
+                return true;
+            }
+            else if (itemId == R.id.nav_shoppingcart) {
+                replaceFragment(new ShoppingcartFragment());
                 return true;
             }
             return false;
