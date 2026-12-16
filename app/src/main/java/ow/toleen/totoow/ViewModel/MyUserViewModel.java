@@ -40,14 +40,12 @@ public class MyUserViewModel extends AndroidViewModel {
     public LiveData<List<MyUser>> getuserBypassw(String passw) {
         return repository.getuserBypassw(passw);
     }
-    public LiveData<List<MyUser>> getuserBykeyIdAndfullName(long KeyId, String fullName) {
-        return repository.getuserBykeyIdAndfullName(KeyId,fullName );
-    }
+
     public void insert(MyUser users) {
         repository.insert(users);
     }
-    public MyUser getUserByEmail(String email) {
-        return repository.getUserByEmail(email);
+   public MyUser getUserByEmail(String email) {
+   return repository.getUserByEmail(email);
     }
 
     public MyUser login(String email, String password) {
@@ -60,9 +58,10 @@ public class MyUserViewModel extends AndroidViewModel {
     public void updateUser(long keyId, String fullName, String email, String phone,String passw ) {
         repository.updateUser(keyId, fullName, email,phone,passw);
     }
-    public void delete(MyUser... users) {
-        repository.delete(users);
-    }
+
+//    public void delete(MyUser... users) {
+//        repository.delete(users);
+//    }
     public void deleteUserBykeyId(long keyId) {
         repository.deleteUserBykeyId(keyId);
     }

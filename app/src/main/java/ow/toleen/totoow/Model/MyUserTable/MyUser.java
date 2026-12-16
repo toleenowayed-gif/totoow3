@@ -46,7 +46,17 @@ import androidx.room.PrimaryKey;
             }
 
 
+        public String getEmail() {
+            return null;
         }
+
+        public String getPassword() {
+            return null;
+        }
+
+        public void setFirestoreUid(String uid) {
+        }
+    }
 
 
 

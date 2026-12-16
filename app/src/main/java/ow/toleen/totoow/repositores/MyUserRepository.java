@@ -3,6 +3,11 @@ package ow.toleen.totoow.repositores;
 import android.app.Application;
 
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.List;
 
@@ -12,91 +17,95 @@ import ow.toleen.totoow.Model.MyUserTable.MyUser;
 import ow.toleen.totoow.Model.MyUserTable.MyUserQuery;
 
 public class MyUserRepository {
-    private MyUserQuery MyUserQuery;
+
+    private final FirebaseAuth mAuth;
+    private final FirebaseFirestore db;
+
     private LiveData<List<MyUser>> allUsers;//مبنى معطيات يحوي جميع المهلام المستخرجة
 
     public MyUserRepository(Application application) {
-        AppDataBase db = AppDataBase.getDB(application);
-        MyUserQuery = db.getMyUserQuery();
-        allUsers = MyUserQuery.getAll();
-    }
-
-
-    public LiveData<List<MyUser>> getAllUsers() {
-        return MyUserQuery.getAll();
-    }
-
-    public LiveData<List<MyUser>> getUsersByemail(String email) {
-        return MyUserQuery.getUsersByemail(email);
-    }
-    public LiveData<List<MyUser>> getUsersByphone(String phone) {
-        return MyUserQuery.getUsersByphone(phone);
-    }
-    public LiveData<List<MyUser>> getUsersBypassw(String passw) {
-        return MyUserQuery.getUsersBypassw(passw);
-    }
-    public LiveData<List<MyUser>> getUsersBykeyIdAndphone(long keyId, String phone) {
-        return MyUserQuery.getUsrsBykeyIdAndphone(keyId,phone);
-    }
-    public void insert(MyUser Users) {
-        MyUserQuery.insert(Users);
-    }
-    public void update(MyUser... Users) {
-        MyUserQuery.update(Users);
-    }
-    public void updateMyuser(long keyId, String email, String phone, int passw) {
+        mAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
 
     }
-    public void delete(MyUser... Users) {
-        MyUserQuery.delete(Users);
-    }
-    public void deleteUserById(long keyId) {
 
-        MyUserQuery.deleteMyuserById(keyId);
+    public LiveData<MyUser> registerUser(MyUser user) {// insert(MyUser user) او
+        // المرحلة 1: إنشاء كائن LiveData قابل للتعديل لإرسال النتيجة لاحقاً
+        MutableLiveData<MyUser> userLiveData = new MutableLiveData<>();
+        // المرحلة 3: إنشاء حساب في Firebase Authentication بالبريد وكلمة المرور
+        mAuth.createUserWithEmailAndPassword(user.getEmail(), user.getPassword())
+                .addOnCompleteListener(task -> { //هل تم التسجيل بنجاح
+                    if (task.isSuccessful() && mAuth.getCurrentUser() != null) {
+                        // المرحلة 4: استخراج UID الخاص بالمستخدم الجديد من Firebase Auth
+                        FirebaseUser firebaseUser = mAuth.getCurrentUser();
+                        String uid = firebaseUser.getUid();
+                        user.setFirestoreUid(uid); // حفظ الـ UID داخل كائن المستخدم
+                        // المرحلة 5: حفظ بيانات المستخدم كاملة في Firestore ضمن مجموعة "users"
+                        // المستند يُنشأ بنفس الـ UID لضمان الربط بين Auth و Firestore
+                        db.collection("users").document(uid).set(user)
+                                .addOnSuccessListener(aVoid -> userLiveData.setValue(user)) // نجاح الحفظ
+                                .addOnFailureListener(e -> userLiveData.setValue(null));     // فشل الحفظ
+                    } else {
+                        userLiveData.setValue(null);// فشل إنشاء الحساب في Authentication (بريد مكرر، كلمة مرور ضعيفة...)
+                    }
+                });
+        // المرحلة 6: إرجاع LiveData فوراً - النتيجة ستصل لاحقاً عند اكتمال العمليات السحابية
+        return userLiveData;
     }
+    public LiveData<MyUser> login(String email, String password) {
+        // المرحلة 1: إنشاء كائن LiveData قابل للتعديل لإرسال النتيجة لاحقاً
+        MutableLiveData<MyUser> userLiveData = new MutableLiveData<>();
+        // المرحلة 3: محاولة تسجيل الدخول في Firebase Authentication
+        mAuth.signInWithEmailAndPassword(email, password).addOnCompleteListener(task -> {
+            //هل تم الدخول بنجاح؟
+            if (task.isSuccessful() && mAuth.getCurrentUser() != null) {
+                // المرحلة 4: استخراج UID الخاص بالمستخدم الذي سجل دخوله بنجاح
+                String uid = mAuth.getCurrentUser().getUid();
+                // المرحلة 5: جلب بيانات المستخدم الكاملة من Firestore
+                // المستند يُقرأ من مجموعة "users" باستخدام الـ UID كمعرّف
+                db.collection("users").document(uid).get()
+                        .addOnCompleteListener(firestoreTask -> {
+                            if (firestoreTask.isSuccessful() && firestoreTask.getResult() != null &&
+                                    firestoreTask.getResult().exists()) {
+                                // المرحلة 6أ: المستند موجود - تحويله إلى كائن MyUser وإرساله
+                                MyUser fetchedUser = firestoreTask.getResult().toObject(MyUser.class);
+                                userLiveData.setValue(fetchedUser);//هذه النتيجة ستصل لجواب ال observe
+                            } else {
+                                // المرحلة 6ب: فشل الجلب أو المستند غير موجود - إرسال null
+                                userLiveData.setValue(null);//هذه النتيجة ستصل لجواب ال observe
 
 
+                            }
+                        });
+            } else {
+                // فشل تسجيل الدخول (بريد أو كلمة مرور غير صحيحة)
+                userLiveData.setValue(null);
+            }
+        });
 
-    public LiveData<List<MyUser>> getUserByUserId(long userId) {
-        return null;
-    }
 
-
-    public LiveData<List<MyUser>> getUserByfullName(String fullName) {
-        return null;
+        // المرحلة 7: إرجاع LiveData فوراً - النتيجة ستصل لاحقاً عند اكتمال العمليات السحابية
+        return userLiveData;
     }
-
-    public LiveData<List<MyUser>> getuserByemail(String email) {
-        return null;
+    /**
+     * جلب المستخدم الحالي المسجل دخوله في Firebase Authentication.
+     *
+     * @return كائن FirebaseUser الحالي، أو null إذا لم يسجل أي مستخدم دخوله.
+     */
+    public FirebaseUser getCurrentUser() {
+        return mAuth.getCurrentUser();
     }
-
-    public LiveData<List<MyUser>> getuserByphone(String phone) {
-        return null;
-    }
-
-    public LiveData<List<MyUser>> getuserBykeyIdAndfullName(long keyId, String fullName) {
-        return null;
-    }
-
-    public LiveData<List<MyUser>> getuserBypassw(String passw) {
-        return null;
-    }
-    public void insert(MyUser... Users) {MyUserQuery.insertAll(Users);
-
-    }
-    public void updateUser(long keyId, String fullName, String email, String phone, String passw) {
-    }
-    public void deleteUserBykeyId(long keyId) {
-    }
-    public MyUser getUserByEmail(String email) {
-        return MyUserRepository.getMyUserByEmail(email);
-    }
-
-    private static MyUser getMyUserByEmail(String email) {
-        return null;
-    }
-    public MyUser login(String myEmail, String myPassw) {
-        return MyUserQuery.checkEmailPassw(myEmail,myPassw);
+    /**
+     * تسجيل خروج المستخدم الحالي من Firebase Authentication.
+     */
+    public void logout() {
+        mAuth.signOut();
     }
 }
+
+
+
+
+
+
 
