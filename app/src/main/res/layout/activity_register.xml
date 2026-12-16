@@ -174,7 +174,7 @@
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="24dp"
+                    android:layout_marginBottom="16dp"
                     android:hint="Phone Number"
                     android:textColorHint="#965257"
                     app:boxCornerRadiusBottomEnd="16dp"
@@ -192,6 +192,45 @@
                         android:textColor="#4A1215"
                         android:textSize="15sp" />
                 </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Account Type Selection (مدير / زبون) -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="Account Type / نوع الحساب"
+                    android:textColor="#4A1215"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/rgUserType"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/rbCustomer"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="#4A1215"
+                        android:checked="true"
+                        android:text="زبون (Customer)"
+                        android:textColor="#4A1215"
+                        android:textSize="14sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbManager"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="#4A1215"
+                        android:text="مدير (Manager)"
+                        android:textColor="#4A1215"
+                        android:textSize="14sp" />
+                </RadioGroup>
 
                 <!-- Register Button -->
                 <com.google.android.material.button.MaterialButton

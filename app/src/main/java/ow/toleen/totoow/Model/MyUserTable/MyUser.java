@@ -20,6 +20,7 @@ import androidx.room.PrimaryKey;
         public String email;//بحالة لم يتم اعطاء اسم للعامود يكون اسم الصفه هو اسم العامود
         public String phone;
         public String passw;
+        public String userType; // "Manager" أو "Customer"
 
 
         public String getFullName() {
