@@ -55,6 +55,7 @@ import androidx.room.PrimaryKey;
         }
 
         public void setFirestoreUid(String uid) {
+
         }
     }
 

@@ -93,7 +93,7 @@ public class SignUp extends AppCompatActivity {
         user.passw=password;
         user.phone=phone;
 
-        userViewModel.insert(user);
+       // userViewModel.insert(user);
 
         Toast.makeText(this, "Acount created succesfully !Welcome, " + user.getFullName(), Toast.LENGTH_SHORT).show();
          Intent intent=new Intent(SignUp.this,MainActivity.class);

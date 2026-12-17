@@ -16,6 +16,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.firebase.firestore.auth.User;
+
 import ow.toleen.totoow.Model.MyUserTable.MyUser;
 import ow.toleen.totoow.R;
 import ow.toleen.totoow.ViewModel.MyUserViewModel;
@@ -55,6 +57,7 @@ public class SignInActivity extends  AppCompatActivity {
 
 
     }
+
     private void SignInUser() {
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
@@ -70,17 +73,21 @@ public class SignInActivity extends  AppCompatActivity {
             return;
         }
 
-        MyUser user = userViewModel.login(email, password);
-        if (user != null) {
-            Toast.makeText(this, "Welcome, " + user.getFullName(), Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(SignInActivity.this, MainActivity.class);
-            startActivity(intent);
-            finish();
-        } else {
-            Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
-        }
+        userViewModel.login(email, password).observe(this, myUser -> {
+            if (myUser != null) {
+                Toast.makeText(this, "Welcome, " + myUser.getFullName(), Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(SignInActivity.this, MainActivity.class);
+                startActivity(intent);
+                finish();
+            } else {
+                Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
-    }
+}
+
+
+
 
 
 

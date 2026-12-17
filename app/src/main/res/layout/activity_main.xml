@@ -48,7 +48,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:letterSpacing="0.15"
-                        android:text="Gift Shops Portal"
+                        android:text="Gift Shops "
                         android:textColor="#4A1215"
                         android:textSize="22sp"
                         android:textStyle="bold" />

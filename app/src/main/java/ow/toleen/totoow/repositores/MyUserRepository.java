@@ -13,6 +13,7 @@ import java.util.List;
 
 import ow.toleen.totoow.Model.AppDataBase;
 
+import ow.toleen.totoow.Model.MyTaskTable.MyTask;
 import ow.toleen.totoow.Model.MyUserTable.MyUser;
 import ow.toleen.totoow.Model.MyUserTable.MyUserQuery;
 
@@ -20,7 +21,7 @@ public class MyUserRepository {
 
     private final FirebaseAuth mAuth;
     private final FirebaseFirestore db;
-
+private MyUserQuery UserQuery;
     private LiveData<List<MyUser>> allUsers;//مبنى معطيات يحوي جميع المهلام المستخرجة
 
     public MyUserRepository(Application application) {
@@ -100,6 +101,16 @@ public class MyUserRepository {
      */
     public void logout() {
         mAuth.signOut();
+    }
+    public LiveData<List<MyUser>> getUsersBypassw(String passw) {
+        return UserQuery.getUsersBypassw(passw);
+    }
+    public LiveData<List<MyUser>> getUsersByemail(String email) {
+        return UserQuery.getUsersByemail(email);
+    }
+
+    public LiveData<List<MyUser>> getAllUsers() {
+        return null;
     }
 }
 
